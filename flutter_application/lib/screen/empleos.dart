@@ -1,60 +1,55 @@
 import 'package:flutter/material.dart';
 
-class empleos extends StatelessWidget {
-  const empleos({super.key});
-
-  // Simulamos lista de empleos
-  final List<Map<String, String>> listaEmpleos = const [
-    {
-      "cargo": "Desarrollador Flutter",
-      "empresa": "Tech Solutions",
-      "fecha": "2021 - Actualidad"
-    },
-    {
-      "cargo": "Analista de Datos",
-      "empresa": "DataCorp",
-      "fecha": "2019 - 2021"
-    },
-    {
-      "cargo": "Soporte Técnico",
-      "empresa": "HelpDesk S.A.",
-      "fecha": "2017 - 2019"
-    },
-    {
-      "cargo": "Practicante de Sistemas",
-      "empresa": "Universidad Nacional",
-      "fecha": "2016 - 2017"
-    },
-  ];
+class Empleos extends StatelessWidget {
+  const Empleos({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, String>> listaEmpleos = [
+      {
+        "empresa": "Empresa A",
+        "cargo": "Auxiliar Administrativo",
+        "año": "2018 - 2019",
+      },
+      {
+        "empresa": "Empresa B",
+        "cargo": "Desarrolladora Junior",
+        "año": "2019 - 2020",
+      },
+      {
+        "empresa": "Empresa C",
+        "cargo": "Analista de Datos",
+        "año": "2020 - 2022",
+      },
+      {
+        "empresa": "Empresa D",
+        "cargo": "Desarrolladora Flutter",
+        "año": "2022 - Presente",
+      },
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Empleos"),
-        backgroundColor: const Color(0xFFF48FB1), // fucsia pastel
+        backgroundColor: const Color(0xFFF48FB1),
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.all(16),
         itemCount: listaEmpleos.length,
-        itemBuilder: (context, index) {
-          final empleo = listaEmpleos[index];
+        itemBuilder: (context, indice) {
+          final empleo = listaEmpleos[indice];
           return Card(
-            color: const Color(0xFFF3E5F5), // lila pastel
+            margin: const EdgeInsets.all(10),
+            color: const Color(0xFFE1F5FE),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(15),
             ),
-            margin: const EdgeInsets.only(bottom: 16),
             child: ListTile(
               leading: const Icon(Icons.work, color: Colors.pink),
               title: Text(
                 empleo["cargo"]!,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFE91E63), // fucsia
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              subtitle: Text("${empleo["empresa"]} \n${empleo["fecha"]}"),
+              subtitle: Text("${empleo["empresa"]} \n${empleo["año"]}"),
               isThreeLine: true,
             ),
           );

@@ -1,77 +1,169 @@
 import 'package:flutter/material.dart';
 
-class estudios extends StatelessWidget {
-  const estudios({super.key});
-
-  // Simulamos listas de estudios
-  final List<Map<String, String>> bachiller = const [
-    {"titulo": "Bachiller Académico", "institucion": "Colegio Nacional"},
-    {"titulo": "Bachiller Técnico", "institucion": "Instituto Técnico"},
-  ];
-
-  final List<Map<String, String>> tecnologo = const [
-    {"titulo": "Tecnólogo en Sistemas", "institucion": "SENA"},
-    {"titulo": "Tecnólogo en Electrónica", "institucion": "Unitec"},
-    {"titulo": "Tecnólogo en Diseño Gráfico", "institucion": "Politécnico"},
-  ];
-
-  final List<Map<String, String>> profesion = const [
-    {"titulo": "Ingeniería de Software", "institucion": "Universidad Nacional"},
-    {"titulo": "Psicología", "institucion": "Universidad de Antioquia"},
-    {"titulo": "Administración de Empresas", "institucion": "Externado"},
-  ];
-
-  final List<Map<String, String>> cursos = const [
-    {"titulo": "Flutter Avanzado", "institucion": "Udemy"},
-    {"titulo": "Bases de Datos SQL", "institucion": "Platzi"},
-    {"titulo": "Inteligencia Artificial", "institucion": "Coursera"},
-    {"titulo": "Ciberseguridad", "institucion": "Cisco"},
-    {"titulo": "Marketing Digital", "institucion": "Google"},
-  ];
+class Estudios extends StatelessWidget {
+  const Estudios({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Simulación de datos con List<Map>
+    final List<Map<String, String>> listaBachiller = List.generate(
+      12,
+      (indice) => {
+        "institucion": "Institución Educativa la Milagrosa ${indice + 1}",
+        "año": "${2006 + indice}",
+      },
+    );
+
+    final List<Map<String, String>> listaTecnico = List.generate(
+      8,
+      (indice) => {
+        "institucion": "SENA Tecnico ${indice + 1}",
+        "año": "${2015 + indice}",
+      },
+    );
+
+    final List<Map<String, String>> listaTecnologo = List.generate(
+      7,
+      (indice) => {
+        "institucion": "SENA Tecnólogo ${indice + 1}",
+        "año": "${2020 + indice}",
+      },
+    );
+
+    final List<Map<String, String>> listaCursos = List.generate(
+      8,
+      (indice) => {
+        "institucion": "Curso Especial ${indice + 1}",
+        "año": "${2021 + indice}",
+      },
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Estudios"),
-        backgroundColor: const Color(0xFFF48FB1), // fucsia pastel
+        backgroundColor: const Color(0xFFF48FB1),
       ),
+      //(scroll con listas)
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: [
-          _buildSection("Bachiller", bachiller, const Color(0xFFFDE2E4)),
-          _buildSection("Tecnólogo", tecnologo, const Color(0xFFF3E5F5)),
-          _buildSection("Profesión", profesion, const Color(0xFFE1F5FE)),
-          _buildSection("Cursos", cursos, const Color(0xFFFFF9C4)),
+        children: [ // Llamo a mi método personalizado para construir cada lista
+          _seccion("Bachillerato", listaBachiller),
+          _seccion("Tecnólogo", listaTecnico),
+          _seccion("Profesional", listaTecnologo),
+          _seccion("Cursos", listaCursos),
         ],
       ),
     );
   }
 
-  // Método para armar secciones
-  Widget _buildSection(String titulo, List<Map<String, String>> data, Color color) {
+  Widget _seccion(String titulo, List<Map<String, String>> lista) {
     return Card(
-      margin: const EdgeInsets.only(bottom: 20),
-      color: color, // pastel
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      color: const Color(0xFFF3E5F5),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: ExpansionTile(
-        leading: const Icon(Icons.book, color: Colors.pink),
         title: Text(
           titulo,
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            color: Color(0xFFE91E63), // fucsia fuerte
+            color: Color(0xFFE91E63),
           ),
         ),
-        children: data.map((item) {
-          return ListTile(
-            leading: const Icon(Icons.check_circle, color: Colors.pink),
-            title: Text(item["titulo"]!),
-            subtitle: Text(item["institucion"]!),
-          );
-        }).toList(),
+        children:
+            lista
+                .map(
+                  (estudio) => ListTile(
+                    leading: const Icon(Icons.school, color: Colors.pink),
+                    title: Text(estudio["institucion"]!),
+                    subtitle: Text("Año: ${estudio["año"]}"),
+                  ),
+                )
+                .toList(),
+      ),
+    );
+  }
+}
+import 'package:flutter/material.dart';
+
+class Estudios extends StatelessWidget {
+  const Estudios({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Simulación de datos con List<Map>
+    final List<Map<String, String>> listaBachiller = List.generate(
+      12,
+      (indice) => {
+        "institucion": "Institución Educativa la Milagrosa ${indice + 1}",
+        "año": "${2006 + indice}",
+      },
+    );
+
+    final List<Map<String, String>> listaTecnico = List.generate(
+      8,
+      (indice) => {
+        "institucion": "SENA Tecnico ${indice + 1}",
+        "año": "${2015 + indice}",
+      },
+    );
+
+    final List<Map<String, String>> listaTecnologo = List.generate(
+      7,
+      (indice) => {
+        "institucion": "SENA Tecnólogo ${indice + 1}",
+        "año": "${2020 + indice}",
+      },
+    );
+
+    final List<Map<String, String>> listaCursos = List.generate(
+      8,
+      (indice) => {
+        "institucion": "Curso Especial ${indice + 1}",
+        "año": "${2021 + indice}",
+      },
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Estudios"),
+        backgroundColor: const Color(0xFFF48FB1),
+      ),
+      //(scroll con listas)
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [ // Llamo a mi método personalizado para construir cada lista
+          _seccion("Bachillerato", listaBachiller),
+          _seccion("Tecnólogo", listaTecnico),
+          _seccion("Profesional", listaTecnologo),
+          _seccion("Cursos", listaCursos),
+        ],
+      ),
+    );
+  }
+
+  Widget _seccion(String titulo, List<Map<String, String>> lista) {
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      color: const Color(0xFFF3E5F5),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      child: ExpansionTile(
+        title: Text(
+          titulo,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFE91E63),
+          ),
+        ),
+        children:
+            lista
+                .map(
+                  (estudio) => ListTile(
+                    leading: const Icon(Icons.school, color: Colors.pink),
+                    title: Text(estudio["institucion"]!),
+                    subtitle: Text("Año: ${estudio["año"]}"),
+                  ),
+                )
+                .toList(),
       ),
     );
   }

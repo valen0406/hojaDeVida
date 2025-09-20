@@ -1,70 +1,59 @@
 import 'package:flutter/material.dart';
 
-class panelUsuario extends StatelessWidget {
-  const panelUsuario({super.key});
+class PanelUsuario extends StatelessWidget {
+  const PanelUsuario({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Panel de Usuario"),
-        backgroundColor: const Color(0xFFF48FB1), // fucsia pastel
+        backgroundColor: const Color(0xFFF48FB1),
       ),
       body: Center(
         child: Card(
-          color: const Color(0xFFFDE2E4), // rosado pastel
-          elevation: 4,
           margin: const EdgeInsets.all(24),
+          color: const Color(0xFFFFF3E0),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
+          elevation: 3,
           child: Padding(
-            padding: const EdgeInsets.all(32),
+            padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.person_pin, size: 60, color: Colors.pink),
-                const SizedBox(height: 16),
-                const Text(
-                  "Bienvenido al Panel de Usuario",
+              children: const [
+                CircleAvatar(
+                  radius: 50,
+                  backgroundImage: NetworkImage(
+                    "https://images.wikia.com/phineasandferb/images/6/69/Vanessa.jpg",
+                  ),
+                ),
+                SizedBox(height: 20),
+                Text(
+                  "Anne Valentina Narvaez Gironza",
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFFE91E63), // fucsia
+                    color: Color(0xFFE91E63),
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 24),
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE91E63),
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                SizedBox(height: 8),
+                Text(
+                  "Correo: annevalentinaj@gmail.com",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black87,
                   ),
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Abrir Configuración...")),
-                    );
-                  },
-                  icon: const Icon(Icons.settings),
-                  label: const Text("Configuración"),
+                  textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 12),
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFAD1457), // fucsia oscuro
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: const Icon(Icons.logout),
-                  label: const Text("Cerrar Sesión"),
+                SizedBox(height: 12),
+                Text(
+                  "Estudiante de Análisis y Desarrollo de Software",
+                  style: TextStyle(fontSize: 15, color: Colors.black87),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),

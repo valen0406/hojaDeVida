@@ -1,54 +1,58 @@
 import 'package:flutter/material.dart';
 
-class acerca extends StatelessWidget {
-  const acerca({super.key});
+class Acerca extends StatelessWidget {
+  const Acerca({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Barra superior
       appBar: AppBar(
         title: const Text("Acerca de mí"),
-        backgroundColor: const Color(0xFFF48FB1), // fucsia pastel
+        backgroundColor: const Color(0xFFF48FB1),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Card(
-          color: const Color(0xFFF3E5F5), // lila pastel
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          elevation: 3,
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
-                  "Perfil Profesional",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFFE91E63), // fucsia fuerte
-                  ),
-                ),
-                SizedBox(height: 16),
-                Text(
-                  "Soy una profesional apasionada por la tecnología y el desarrollo "
-                  "móvil, con experiencia en Flutter, Dart y bases de datos. "
-                  "Me caracterizo por mi creatividad, responsabilidad y "
-                  "compromiso en cada proyecto que emprendo. "
-                  "Mi objetivo es seguir creciendo como desarrolladora y aportar "
-                  "soluciones innovadoras en el mundo digital.",
-                  style: TextStyle(
-                    fontSize: 16,
-                    height: 1.5,
-                    color: Colors.black87,
-                  ),
-                  textAlign: TextAlign.justify,
-                ),
-              ],
+
+      body: SingleChildScrollView(
+        // Para que pueda hacer scroll si el texto es largo
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Foto de perfil
+            const CircleAvatar(
+              radius: 60,
+              backgroundImage: NetworkImage(
+                "https://images.wikia.com/phineasandferb/images/6/69/Vanessa.jpg",
+              ),
             ),
-          ),
+
+            const SizedBox(height: 20),
+
+            const Text(
+              "Anne Valentina Narvaez Gironza",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFFE91E63),
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // Texto del perfil profesional
+            const Text(
+              "Soy aprendiz del SENA en Análisis y Desarrollo de Software "
+              "del CTPI Regional Cauca. "
+              "He trabajado con lenguajes como Dart, PHP, Python, JavaScript, Java y demas. "
+              "Me apasionan las bases de datos (MySQL, MongoDB, PostgreSQL, phpMyAdmin), "
+              "la creación de diagramas, documentación de proyectos y el aseguramiento de calidad. \n\n"
+              "Aspiro continuar mis estudios universitarios en Ingeniería de Software "
+              "y trabajar con empresas pequeñas y grandes, apoyándolas con soluciones "
+              "tecnológicas modernas y efectivas. Me motiva ayudar a los equipos a "
+              "mejorar sus procesos mediante aplicaciones prácticas y bien diseñadas.",
+              textAlign: TextAlign.justify,
+              style: TextStyle(fontSize: 16, height: 1.5),
+            ),
+          ],
         ),
       ),
     );

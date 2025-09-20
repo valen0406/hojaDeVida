@@ -1,88 +1,61 @@
+// Esta pantalla muestra mis datos personales en forma de lista
+
 import 'package:flutter/material.dart';
 
-class datosPersonales extends StatelessWidget {
-  const datosPersonales({super.key});
+class DatosPersonales extends StatelessWidget {
+  const DatosPersonales({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Barra superior
       appBar: AppBar(
         title: const Text("Datos Personales"),
-        backgroundColor: const Color(0xFFF48FB1), // fucsia pastel
+        backgroundColor: const Color(0xFFF48FB1),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+
+      // Cuerpo de la pantalla
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const CircleAvatar(
-              radius: 60,
+              radius: 50,
               backgroundImage: NetworkImage(
-                "https://cdn-icons-png.flaticon.com/512/3135/3135715.png", // avatar ejemplo
+                "https://images.wikia.com/phineasandferb/images/6/69/Vanessa.jpg",
               ),
             ),
-            const SizedBox(height: 20),
-            Card(
-              color: const Color(0xFFFDE2E4), // rosado pastel
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const ListTile(
-                leading: Icon(Icons.person, color: Colors.pink),
-                title: Text("Nombres:"),
-                subtitle: Text("Ana Valentina"),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Card(
-              color: const Color(0xFFF3E5F5), // lila pastel
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const ListTile(
-                leading: Icon(Icons.person_outline, color: Colors.pink),
-                title: Text("Apellidos:"),
-                subtitle: Text("Gómez Pérez"),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Card(
-              color: const Color(0xFFE1F5FE), // azul pastel
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const ListTile(
-                leading: Icon(Icons.home, color: Colors.pink),
-                title: Text("Dirección:"),
-                subtitle: Text("Calle 123 #45-67"),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Card(
-              color: const Color(0xFFFFF9C4), // amarillo pastel
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const ListTile(
-                leading: Icon(Icons.phone, color: Colors.pink),
-                title: Text("Teléfono:"),
-                subtitle: Text("+57 300 123 4567"),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Card(
-              color: const Color(0xFFC8E6C9), // verde pastel
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const ListTile(
-                leading: Icon(Icons.email, color: Colors.pink),
-                title: Text("Email:"),
-                subtitle: Text("ana.valentina@email.com"),
-              ),
-            ),
+            const SizedBox(height: 20), // espacio entre widgets
+            // Llamo a mi método que construye cada fila de información
+            _datoFila("Nombres", "Anne Valentina"),
+            _datoFila("Apellidos", "Narvaez Gironza"),
+            _datoFila("Dirección", "Calle 123 #45-67"),
+            _datoFila("Teléfono", "310 741 58 97"),
+            _datoFila("Email", "annevalentinaj@gmail.com"),
           ],
         ),
+      ),
+    );
+  }
+
+  // Método que construye cada fila con etiqueta + valor
+  Widget _datoFila(String etiqueta, String valor) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Text(
+            "$etiqueta: ",
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+              color: Color(0xFFE91E63),
+            ),
+          ),
+
+          Expanded(child: Text(valor, style: const TextStyle(fontSize: 16))),
+        ],
       ),
     );
   }
